@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee List</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body>
+	
+	<!-- Navbar -->
+	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+	  <div class="container-fluid">
+	    <a class="navbar-brand" th:href="@{/}">Employee Management System</a>
+	    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+	      <span class="navbar-toggler-icon"></span>
+	    </button>
+	    <div class="collapse navbar-collapse" id="navbarNav">
+	      <ul class="navbar-nav ms-auto">
+	        <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+	        <li class="nav-item"><a class="nav-link active" th:href="@{/register}">Register</a></li>
+	        <li class="nav-item"><a class="nav-link" th:href="@{/login}">Login</a></li>
+	      </ul>
+	    </div>
+	  </div>
+	</nav>
+
+
+<h2 >Employee List</h2>
+
+<a href="/addEmployee" class="btn btn-primary btn-sm mb-3">Add New Employee</a>
+
+<form th:action="@{/admin/employees}" method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input type="text" name="keyword" th:value="${keyword}" class="form-control" placeholder="Search name or department" />
+    </div>
+    <div class="col-md-2">
+        <select name="departmentId" class="form-select">
+            <option value="">All Departments</option>
+            <option th:each="dept : ${departments}" th:value="${dept.id}" th:text="${dept.name}"
+                    th:selected="${dept.id == departmentId}"></option>
+        </select>
+    </div>
+  <!--  <div class="col-md-2">
+        <input type="date" name="startDate" th:value="${startDate}" class="form-control" placeholder="Join From" />
+    </div>
+    <div class="col-md-2">
+        <input type="date" name="endDate" th:value="${endDate}" class="form-control" placeholder="Join To" />
+    </div>
+    <div class="col-md-1">
+        <input type="number" name="minSalary" th:value="${minSalary}" class="form-control" placeholder="Min ₹" />
+    </div>
+    <div class="col-md-1">
+        <input type="number" name="maxSalary" th:value="${maxSalary}" class="form-control" placeholder="Max ₹" />
+    </div>--> 
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+
+</form>
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Join Date</th>
+			<th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+		<tr th:each="emp : ${employeePage.content}">
+
+		    <td th:text="${emp.empName}">Name</td>
+		    <td th:text="${emp.empEmail}">Email</td>
+		    <td th:text="${emp.empDept.name}">Dept</td>
+		    <td th:text="${emp.empSalary}">Salary</td>
+		    <td th:text="${emp.joinDate}">Date</td>
+		    <td>
+		        <a th:href="@{'/edit/' + ${emp.empId}}" class="btn btn-info">Edit</a> |
+		        <a th:href="@{'/delete/' + ${emp.empId}}" class="btn btn-danger">Delete</a>
+		    </td>
+		</tr>
+
+		<div th:if="${message}" class="alert alert-success" th:text="${message}"></div>		    
+		</div>
+		
+
+    </tbody>
+
+</table>
+<nav>
+  <ul class="pagination justify-content-center">
+    <li class="page-item" th:classappend="${employeePage.first} ? 'disabled'">
+      <a class="page-link"
+         th:href="@{/admin/employees(page=${employeePage.number - 1}, keyword=${keyword}, departmentId=${departmentId}, startDate=${startDate}, endDate=${endDate}, minSalary=${minSalary}, maxSalary=${maxSalary})}">
+         Previous
+      </a>
+    </li>
+
+    <li class="page-item" th:each="i : ${#numbers.sequence(0, employeePage.totalPages - 1)}"
+        th:classappend="${i == employeePage.number} ? 'active'">
+      <a class="page-link"
+         th:href="@{/admin/employees(page=${i}, keyword=${keyword}, departmentId=${departmentId}, startDate=${startDate}, endDate=${endDate}, minSalary=${minSalary}, maxSalary=${maxSalary})}"
+         th:text="${i + 1}"></a>
+    </li>
+
+    <li class="page-item" th:classappend="${employeePage.last} ? 'disabled'">
+      <a class="page-link"
+         th:href="@{/admin/employees(page=${employeePage.number + 1}, keyword=${keyword}, departmentId=${departmentId}, startDate=${startDate}, endDate=${endDate}, minSalary=${minSalary}, maxSalary=${maxSalary})}">
+         Next
+      </a>
+    </li>
+  </ul>
+</nav>
+
+</body>
+</html>

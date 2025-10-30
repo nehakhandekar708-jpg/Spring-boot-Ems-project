@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee Dashboard</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+	
+	<!-- Navbar -->
+	 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+	   <div class="container-fluid">
+	     <a class="navbar-brand" th:href="@{/}">Employee Management System</a>
+	     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+	       <span class="navbar-toggler-icon"></span>
+	     </button>
+	     <div class="collapse navbar-collapse" id="navbarNav">
+	       <ul class="navbar-nav ms-auto">
+	         <li class="nav-item"><a class="nav-link active" th:href="@{/}">Home</a></li>
+	         <li class="nav-item"><a class="nav-link" th:href="@{/contact}">Contat us</a></li>
+	         <li class="nav-item"><a class="nav-link" th:href="@{/register}">Register</a></li>
+	         <li class="nav-item"><a class="nav-link" th:href="@{/login}">Login</a></li>
+	       </ul>
+	     </div>
+	   </div>
+	 </nav>
+	 <div class="container mt-4">
+			
+	   
+		 <tr th:each="emp : ${employee}">
+		 <h2>Welcome, <span th:text="${emp.empName}"></span></h2>		     
+		     <!-- other fields -->
+		 </tr>
+
+	     <hr>
+	     <h4>Your Leave Requests</h4>
+	     <table class="table table-bordered">
+	         <thead>
+	             <tr>
+	                 <th>Leave Type</th>
+	                 <th>Start</th>
+	                 <th>End</th>
+	                 <th>Reason</th>
+	                 <th>Status</th>
+	             </tr>
+	         </thead>
+	         <tbody>
+	             <tr th:each="leave : ${leave}">
+	                 <td th:text="${leave.leaveType}"></td>
+	                 <td th:text="${leave.startDate}"></td>
+	                 <td th:text="${leave.endDate}"></td>
+	                 <td th:text="${leave.reason}"></td>
+	                 <td th:text="${leave.status}"></td>
+	             </tr>
+	         </tbody>
+	     </table>
+
+	     <a th:href="@{/request}" class="btn btn-primary">Request Leave</a>
+	 </div>
+
+   
+</body>
+</html>
